@@ -63,3 +63,17 @@ def print_evaluation_table(results: list[dict]) -> None:
             f"{row['F1 Score']:^5}"
         )
     print("-" * 95)
+    
+    # Macro-average summary
+    if results:
+        avg_precision = sum(r["Precision"] for r in results) / len(results)
+        avg_recall = sum(r["Recall"] for r in results) / len(results)
+        avg_f1 = sum(r["F1 Score"] for r in results) / len(results)
+        
+        print("\nMACRO-AVERAGE METRICS")
+        print("-" * 95)
+        print(f"Total Queries: {len(results)}")
+        print(f"Average Precision: {avg_precision:.2f}")
+        print(f"Average Recall: {avg_recall:.2f}")
+        print(f"Average F1-Score: {avg_f1:.2f}")
+        print("-" * 95)
