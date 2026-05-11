@@ -3,14 +3,12 @@ from indexer import build_dictionary, build_inverted_index
 from search_engine import search_articles
 from evaluation import evaluate_system, print_evaluation_table
 
-DATASET_PATH = "news.csv"
+DATASET_PATH = "data.csv"
 
 def print_article(result: dict) -> None:
     print(f"Title   : {result['Title']}")
     print(f"Category: {result['Category']}")
-    print(f"Date    : {result['Date']}")
     print(f"Score   : {result['Score']}")
-    print(f"URL     : {result['URL']}")
     print(f"Snippet : {result['Content'][:180]}...")
     print("-" * 70)
 
